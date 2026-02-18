@@ -99,7 +99,25 @@
 .card-btn:hover {
   background-color: #D32F2F; /* Turns Red on hover */
 }
+.section-title {
+  font-size: 2.2rem;
+  color: #D32F2F; /* Matching the deep red theme */
+  margin-bottom: 30px;
+  font-weight: 700;
+  position: relative;
+  display: inline-block;
+}
 
+/* Optional: Adds a decorative underline */
+.section-title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: #FFD700; /* Gold underline */
+  margin: 5px auto 0;
+  border-radius: 2px;
+}
 /* Mobile Responsiveness for Cards */
 @media (max-width: 768px) {
   .cards-wrapper {

@@ -3,7 +3,7 @@ import './Home.css';
 
 // Import your images
 import collegeLogo from '../assets/college_logo.png';
-import clubLogo from "../assets/club_logo.png"; // or .jpeg if that's what you have
+import clubLogo from "../assets/club_logo.png"; // Keeping this as .jpeg based on our fix
 
 const Home = () => {
   // Data for the 3 Cards
@@ -45,12 +45,15 @@ const Home = () => {
           எங்கள் அதிகாரப்பூர்வ இணையதளத்திற்கு உங்களை அன்புடன் வரவேற்கிறோம்.
         </p>
 
-        {/* --- NEW: Cards Section --- */}
+        {/* --- NEW: Section Heading --- */}
+        <h2 className="section-title">முப்பெரும் விழா</h2>
+        
+        {/* --- Cards Section --- */}
         <div className="cards-wrapper">
           {events.map((event, index) => (
             <div key={index} className="event-card">
               <div className="card-icon" style={{ backgroundColor: event.color }}>
-                {event.title.charAt(0)} {/* Shows first letter like 'அ' */}
+                {event.title.charAt(0)}
               </div>
               <h2 className="card-title">{event.title}</h2>
               <p className="card-desc">{event.description}</p>
@@ -58,8 +61,6 @@ const Home = () => {
             </div>
           ))}
         </div>
-        {/* -------------------------- */}
-
       </main>
     </div>
   );
