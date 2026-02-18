@@ -1,0 +1,131 @@
+/* Container for the Header (Logos + Text) */
+.hero-header {
+  display: flex;
+  flex-direction: row; /* Forces horizontal direction */
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background-color: #4a0e0e; /* Deep Maroon */
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  color: white;
+  flex-wrap: nowrap; /* <--- CRITICAL: Prevents vertical stacking */
+  gap: 20px;
+}
+
+/* Logo Styling */
+.logo {
+  height: 90px;
+  width: auto;
+  flex-shrink: 0; /* Prevents logos from getting squished */
+  filter: drop-shadow(0 0 2px rgba(255,255,255,0.2));
+}
+
+/* Center Text Styling */
+.header-text {
+  text-align: center;
+  flex-grow: 1;
+  min-width: 300px;
+}
+/* ... (Keep your existing Header CSS exactly as it is) ... */
+
+/* --- NEW: Card Styles --- */
+
+.cards-wrapper {
+  display: flex; /* Makes items sit horizontally */
+  justify-content: center; /* Centers them */
+  gap: 30px; /* Space between cards */
+  flex-wrap: wrap; /* Wraps to next line on small screens */
+  margin-top: 20px;
+}
+
+.event-card {
+  background: white;
+  width: 280px; /* Fixed width for uniform look */
+  padding: 30px 20px;
+  border-radius: 15px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1); /* Soft shadow */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid #eee;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Hover Effect: Card lifts up */
+.event-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.card-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  color: white;
+  font-size: 2rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+.card-title {
+  font-size: 1.8rem;
+  color: #333;
+  margin: 10px 0;
+  font-weight: 700;
+}
+
+.card-desc {
+  color: #666;
+  font-size: 1rem;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.card-btn {
+  padding: 10px 20px;
+  background-color: #333;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: 'Baloo Thambi 2', cursive;
+  transition: background 0.3s;
+}
+
+.card-btn:hover {
+  background-color: #D32F2F; /* Turns Red on hover */
+}
+
+/* Mobile Responsiveness for Cards */
+@media (max-width: 768px) {
+  .cards-wrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+  .event-card {
+    width: 90%; /* Full width on mobile */
+  }
+}
+
+/* ... (Keep your existing text styles: college-name, club-name, quote) ... */
+
+
+/* Responsive: ONLY stack on small mobile screens */
+@media (max-width: 768px) {
+  .hero-header {
+    flex-direction: column; /* Switches to vertical only on phones */
+    flex-wrap: wrap;
+    padding: 20px;
+  }
+  
+  .logo {
+    margin-bottom: 15px;
+    height: 80px;
+  }
+}
+
+/* ... (Keep your card styles below exactly as they were) ... */
